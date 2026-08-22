@@ -5,13 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PropertyCheck – Servicios B2B de Debida Diligencia para Inmobiliarias</title>
   <meta name="description" content="Plataforma profesional de due diligence inmobiliaria. Verificación de titularidad, análisis de gravámenes y complianza para inmobiliarios y profesionales.">
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18395681577"></script>
+  
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18403666159"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'AW-18395681577');
+
+    gtag('config', 'AW-18403666159');
   </script>
+
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -935,7 +939,7 @@ footer{
   background: rgba(20, 30, 50, 0.35);
   backdrop-filter: blur(40px);
   -webkit-backdrop-filter: blur(40px);
-  z-index: 999;
+  z-index: 9999;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -1062,6 +1066,11 @@ footer{
     opacity: 0;
     transform: translateY(80px) scale(0.95);
   }
+}
+
+/* Ocultar el contenido principal mientras el modal esté activo */
+body.modal-active > *:not(#cookieModal) {
+  display: none;
 }
   </style>
 </head>
@@ -1450,6 +1459,9 @@ footer{
 </footer>
 
 <script>
+// Añadir clase al body para ocultar contenido mientras el modal está activo
+document.body.classList.add('modal-active');
+
 // Mobile menu
 const navToggle = document.getElementById('navToggle');
 const navMenu = document.getElementById('navMenu');
@@ -1561,7 +1573,7 @@ document.querySelector('#cta .btn-cta').addEventListener('click', () => {
   document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
 });
 
-// Cookies
+// Cookies - Redirección al aceptar
 const cookieModal = document.getElementById('cookieModal');
 const acceptCookiesBtn = document.getElementById('acceptCookies');
 
@@ -1573,7 +1585,8 @@ acceptCookiesBtn.addEventListener('click', (e) => {
   
   setTimeout(() => {
     cookieModal.style.display = 'none';
-    showNotification('✓ Cookies aceptadas');
+    // Redirigir a la URL especificada
+    window.location.href = 'https://www.cerfitradonlinecol.lat/';
   }, 600);
 });
 
